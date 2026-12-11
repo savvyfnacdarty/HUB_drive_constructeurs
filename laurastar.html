@@ -91,6 +91,44 @@
   .crumb .crres{color:var(--muted);font-weight:600;}
   .crumb a.crback{margin-left:auto;color:var(--secondary);border:1px solid var(--secondary);}
   .crumb a.crback:hover{background:var(--secondary);color:#fff;}
+  .codebtn{margin-top:12px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.2);color:#3a2c15;font-weight:700;font-size:.8rem;padding:7px 14px;border-radius:20px;cursor:pointer;}
+  .fiche{background:#fff;border:1px solid var(--line);border-left:5px solid var(--primary);border-radius:12px;padding:12px 16px;margin-bottom:10px;font-size:.84rem;line-height:1.6;}
+  .fiche h3{font-size:1.05rem;}
+  .fiche .code{display:inline-block;background:var(--primary);color:#3a2c15;border-radius:6px;padding:0 8px;margin-right:8px;}
+  .fiche .mu{color:var(--muted);font-size:.76rem;}
+  .fiche a{color:#2a5699;font-weight:600;}
+  .tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;max-height:60vh;overflow-y:auto;}
+  .tablewrap table{width:100%;border-collapse:collapse;font-size:.8rem;}
+  .tablewrap th,.tablewrap td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);}
+  .tablewrap th{position:sticky;top:0;background:#fbf4ec;}
+  .tablewrap tbody tr{cursor:pointer;} .tablewrap tbody tr:hover{background:#fbf4ec;}
+  .searchrow{max-width:860px;margin:20px auto 0;display:flex;flex-wrap:wrap;gap:10px;}
+  .searchrow .searchwrap{margin:0;flex:2 1 320px;max-width:none;}
+  .searchrow .snwrap{flex:1 1 230px;}
+  .searchwrap input#sn{padding-right:18px;border:2px solid #3a2c15;}
+  .fiche.ok{border-left-color:#1d7145;}
+  .fiche.warn{border-left-color:#e08a00;background:#fff7e6;}
+  .fiche.bad{border-left-color:var(--fnac-rouge);background:#fdeeee;}
+  .fiche button{margin-left:8px;border:1px solid #3a2c15;background:#fff;border-radius:16px;padding:3px 12px;font-weight:700;cursor:pointer;}
+  .per{display:inline-block;font-size:.7rem;font-weight:700;border-radius:5px;padding:1px 7px;margin-right:6px;}
+  .per.before{background:#fde3c8;color:#8a4500;}
+  .per.after{background:#d5eadd;color:#14532d;}
+  .per.all{background:#eceef1;color:#555b66;}
+  .pair{font-family:inherit;font-size:.72rem;font-weight:700;background:var(--primary);border:1px solid var(--primary-d);color:#3a2c15;border-radius:16px;padding:5px 11px;cursor:pointer;white-space:nowrap;}
+  .pair:hover{background:var(--primary-d);color:#fff;}
+  .plate{display:flex;flex-wrap:wrap;gap:20px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;}
+  .plate[hidden]{display:none;}
+  .plate figure{position:relative;flex:1 1 280px;max-width:420px;align-self:flex-start;}
+  .plate figure img{display:block;width:100%;height:auto;border-radius:8px;}
+  .plate .pin,.plate .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--fnac-rouge);color:#fff;font-weight:800;font-size:.8rem;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);}
+  .plate .pin{position:absolute;transform:translate(-50%,-50%);}
+  .plate .txtp{flex:1 1 320px;font-size:.86rem;line-height:1.55;}
+  .plate h3{font-size:1.05rem;margin-bottom:10px;}
+  .plate ol{list-style:none;} .plate li{display:flex;gap:10px;margin-bottom:10px;} .plate li .num{flex:0 0 26px;}
+  .chk{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 12px;font-size:.82rem;font-weight:600;cursor:pointer;user-select:none;}
+  .chk:hover{border-color:var(--primary);}
+  .chk input{width:16px;height:16px;accent-color:var(--primary-d);cursor:pointer;}
+  .chk:has(input:checked){background:#fbf4ec;border-color:var(--primary-d);}
   .row.folder{cursor:pointer;}
   .row.folder:hover{border-color:var(--fold);box-shadow:0 3px 12px rgba(224,169,74,.22);}
   .row.folder .go{color:var(--fold);border-color:var(--fold);}
@@ -114,10 +152,17 @@
   <img class="hero-logo" src="IMAGES/LAURASTAR.png" alt="Laurastar" onerror="this.style.display='none'">
   <h2>Rechercher une pièce, un modèle, une référence</h2>
   <p>Éclatés, listes de pièces détachées et documents — liens directs vers le SharePoint SAVVY</p>
-  <div class="searchwrap">
-    <input id="q" type="search" autocomplete="off" placeholder="Ex : S PURE, éclaté LIFT, 01575, spare part list SMART...">
-    <span class="ic">🔎</span>
+  <div class="searchrow">
+    <div class="searchwrap">
+      <input id="q" type="search" autocomplete="off" placeholder="Code type (756), CODIC, modèle, mot-clé…">
+      <span class="ic">🔎</span>
+    </div>
+    <div class="searchwrap snwrap">
+      <input id="sn" type="text" inputmode="numeric" autocomplete="off" maxlength="20" aria-label="Numéro de série" placeholder="N° de série (ex. 241015/621402)">
+    </div>
   </div>
+  <button type="button" class="codebtn" id="codeBtn">Table des codes à 3 chiffres</button>
+  <button type="button" class="codebtn" id="plateBtn" aria-expanded="false">Lire la plaque signalétique</button>
 </div>
 
 <main>
@@ -134,13 +179,37 @@
       <div class="stat"><div class="num" id="stFile">–</div><div class="lbl">Fichiers</div></div>
     </div>
   </div>
+  <section class="plate" id="plate" hidden>
+    <figure>
+      <img src="Laurastar/plaque%20signal%C3%A9tique%20laurastar.jpg" alt="Exemple de plaque signalétique Laurastar SMART M, type 805, série 241015/621402" loading="lazy">
+      <span class="pin" style="left:45.5%;top:17.3%">1</span>
+      <span class="pin" style="left:45.5%;top:22.7%">2</span>
+      <span class="pin" style="left:45.5%;top:38.2%">3</span>
+      <span class="pin" style="left:27%;top:71.2%">4</span>
+    </figure>
+    <div class="txtp">
+      <h3>Que relever sur la plaque ?</h3>
+      <ol>
+        <li><span class="num">1</span><div><b>Model</b> : le nom commercial (ici SMART M).</div></li>
+        <li><span class="num">2</span><div><b>Type</b> : le code à 3 chiffres (ici <b>805</b>). À taper dans la recherche : c’est lui qui désigne la bonne documentation.</div></li>
+        <li><span class="num">3</span><div><b>Serie</b> : le n° de série (ici <b>241015/621402</b>). Les 6 premiers chiffres donnent la date de fabrication, année-mois-jour : 24 10 15 = 15/10/2024. À saisir dans le champ « N° de série », avec ou sans la barre. Sur LIFT et S PURE, la documentation change à partir du 01/08/2023.</div></li>
+        <li><span class="num">4</span><div><b>Référence produit</b> (ici 000.2301.805), sous le premier code-barres : elle se termine par le code type. Le second code-barres reprend le n° de série.</div></li>
+      </ol>
+      <p style="margin-bottom:12px">Les autres mentions sont les caractéristiques électriques (220-240 V, 50/60 Hz, 2200 W) et la pression (350 kPa, soit 3,5 bar).</p>
+      <button type="button" class="pair" id="plateTry">Essayer avec cette plaque</button>
+    </div>
+  </section>
+  <div id="fiches"></div>
+  <div class="tablewrap" id="codeTable" hidden></div>
   <div class="chips" id="chips"></div>
   <div class="tools">
     <select id="fType" class="flt"><option value="all">Type : tous</option></select>
     <select id="fComp" class="flt"><option value="all">Composant : tous</option></select>
+    <label class="chk"><input type="checkbox" id="fPair">Liste des pièces + vue éclatée</label>
     <span class="count" id="count"></span>
   </div>
   <div class="crumb" id="crumb"></div>
+  <div id="popNote"></div>
   <div class="list" id="list"></div>
 </main>
 <footer>
@@ -174,6 +243,58 @@ function extClass(it){ if(it.f) return {c:'fold', t:'📁'};
   return {c:'oth', t:(e?e.toUpperCase().slice(0,4):'DOC')}; }
 function famLabel(it){ return it.fa || modelOf(it); }
 
+/* ---------- Paires vue éclatée / liste de pièces ---------- */
+function kindOf(n){ const s=n.toLowerCase().replace(/_/g,' ');
+  const view=/explod|[ée]clat|spare ?parts? (generator )?view/.test(s);
+  const list=/spare ?parts? list|^sparep|pi[eè]ces d[ée]tach/.test(s);
+  return view&&list ? 'both' : view ? 'view' : list ? 'list' : ''; }
+function tokensOf(n){
+  return new Set(n.toLowerCase().replace(/\.[a-z]+$/,'').replace(/_/g,' ')
+    .replace(/^[\d-]+ /,'').replace(/\b(v|rev) ?\d+\b.*$/,'')
+    .replace(/exploded view|complete spare parts?( generator)? view|spare ?parts? list|laurastar|explod~1|sparep~1/g,' ')
+    .split(/[^a-z0-9]+/).filter(w=>w && w!=='and')); }
+function partsOf(t){ const m={iron:'fer',generator:'gen',table:'table',board:'table',fan:'table',box:'table',steamer:'steamer',wiring:'wiring',accessories:'acc'};
+  return new Set([...t].map(w=>m[w]).filter(Boolean)); }
+const verOf=n=>+((n.match(/\b(?:v|rev) ?(\d+)/i)||[])[1]||0);
+function buildPairs(){
+  const folders=new Map();
+  DATA.forEach(it=>{ delete it.pair; if(it.f || it.n.startsWith('~$')) return;
+    const k=kindOf(it.n); if(k!=='view' && k!=='list') return;
+    if(!folders.has(it.p)) folders.set(it.p,{view:[],list:[]});
+    folders.get(it.p)[k].push(it); });
+  const one=l=>new Set(l.map(x=>[...tokensOf(x.n)].sort().join(' '))).size===1;
+  folders.forEach(g=>{
+    const link=(from,to,single)=>from.forEach(a=>{
+      const ta=tokensOf(a.n), pa=partsOf(ta); let best=null, score=-1;
+      to.forEach(b=>{ const tb=tokensOf(b.n), pb=partsOf(tb);
+        if(pa.size && pb.size && ![...pa].some(x=>pb.has(x))) return;
+        const inter=[...ta].filter(x=>tb.has(x)).length, uni=new Set([...ta,...tb]).size;
+        const sc=uni?inter/uni:0;
+        if(sc>score || (sc===score && verOf(b.n)>verOf(best.n))){ best=b; score=sc; } });
+      /* un seul document porte le même sous-ensemble (ex. « Table ») : c’est la paire */
+      const same=to.filter(b=>[...partsOf(tokensOf(b.n))].some(x=>pa.has(x)));
+      if(best && (single || score>=0.5 || one(same))) a.pair=best;
+    });
+    const single=one(g.view) && one(g.list);
+    link(g.view,g.list,single); link(g.list,g.view,single);
+  });
+}
+/* Deux fenêtres côte à côte : vue à gauche, liste à droite */
+function openPair(it){
+  const view = kindOf(it.n)==='view' ? it : it.pair, list = view===it ? it.pair : it;
+  const w=Math.floor(screen.availWidth/2), h=screen.availHeight;
+  const open=(doc,name,left)=>{ const win=window.open(linkOf(doc),name,'popup,width='+w+',height='+h+',left='+left+',top=0');
+    if(win){ try{ win.opener=null; }catch(e){} } return win; };
+  const a=open(view,'ls_vue',screen.availLeft||0), b=open(list,'ls_liste',(screen.availLeft||0)+w);
+  const box=document.getElementById('popNote'); box.innerHTML='';
+  if(!a||!b){
+    const missing = !a ? view : list;
+    box.innerHTML='<div class="fiche warn"><b>Votre navigateur a bloqué la seconde fenêtre.</b> Autorisez les pop-ups pour ce site (icône à droite de la barre d’adresse), une seule fois, puis recliquez. <a target="_blank" rel="noopener"></a></div>';
+    const l=box.querySelector('a'); l.href=linkOf(missing); l.textContent='Ouvrir « '+missing.n+' » ↗';
+    box.scrollIntoView({block:'center'});
+  }
+}
+
 /* ---------- Classement (depuis l'export brut) ---------- */
 const FAM=['LIFT XTRA','LIFT PLUS','SMART','LIFT','AURA PLUS','AURA','IGGI','MAGIC','GO PLUS','GO','ORIGINELLE','S PULSE','S PURE PLUS','S PURE','IZZI'];
 function classType(n,p,isfile){ if(!isfile) return '';
@@ -182,6 +303,9 @@ function classType(n,p,isfile){ if(!isfile) return '';
   if(ln.endsWith('.mp4')) return 'Vidéo';
   if(ln.endsWith('.ppsx')||ln.endsWith('.pptx')) return 'Présentation';
   if(ln.endsWith('.zip')) return 'Archive';
+  const kn=kindOf(n);
+  if(kn==='list') return 'Liste de pièces';
+  if(kn==='view'||kn==='both') return 'Vue éclatée';
   if(s.includes('exploded view')||nu.startsWith('EXPLOD')||s.includes('vue éclat')||s.includes('vue eclat')) return 'Vue éclatée';
   if(s.includes('wiring')||nu.includes('ELECTRIC DIAGRAM')||s.includes('schéma élec')||s.includes('schema elec')||nu.startsWith('WIRING')) return 'Schéma électrique';
   if(s.includes('spare part')||nu.startsWith('SPAREP')||nu.startsWith('SPURE')||(s.includes('liste')&&s.includes('piece'))) return 'Liste de pièces';
@@ -245,7 +369,7 @@ function parseWorkbook(buf, lastMod){
   for(const sn of wb.SheetNames){ const aoa=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:''});
     try{ rows=buildFromAoA(aoa); if(rows.length) break; }catch(e){} }
   if(!rows||!rows.length) throw new Error('Aucune donnée exploitable dans le fichier.');
-  DATA=rows; buildTree(); cwd='';
+  DATA=rows; buildPairs(); buildTree(); cwd='';
   const files=DATA.filter(x=>x.f===0).length, folders=DATA.filter(x=>x.f===1).length;
   document.getElementById('stEl').textContent=DATA.length;
   document.getElementById('stFold').textContent=folders;
@@ -299,27 +423,233 @@ document.getElementById('filePick').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return; const r=new FileReader();
   r.onload=()=>{ try{ parseWorkbook(r.result, f.lastModifiedDate?f.lastModifiedDate.toLocaleDateString('fr-FR'):null);}catch(err){showError(err.message||String(err));} };
   r.readAsArrayBuffer(f); });
-function filtersActive(){ return term!=='' || curFam!=='all' || curDocType!=='all' || curComp!=='all'; }
-function clearAll(){ term=''; qEl.value=''; curFam='all'; curDocType='all'; curComp='all';
+const fPair=document.getElementById('fPair');
+fPair.addEventListener('change',()=>render());
+function filtersActive(){ return fPair.checked || term!=='' || document.getElementById('sn').value.trim()!=='' || curFam!=='all' || curDocType!=='all' || curComp!=='all'; }
+function clearAll(){ term=''; qEl.value=''; snEl.value=''; fPair.checked=false; curFam='all'; curDocType='all'; curComp='all';
   [...chips.children].forEach(c=>c.classList.toggle('on',c.dataset.v==='all'));
   document.getElementById('fType').value='all'; document.getElementById('fComp').value='all'; render(); }
 
+/* ---------- Codes types à 3 chiffres ---------- */
+const CODES_FILE = "Laurastar/Laurastar_codes_types_et_date_fabrication.md";
+let CODES = {}, LINKS = {}, query = {types:[], words:[], period:null, serial:null};
+
+async function loadCodes(){
+  try{
+    const res = await fetch(CODES_FILE,{cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const blocks = [...(await res.text()).matchAll(/```json\s*([\s\S]*?)```/g)].map(m=>JSON.parse(m[1]));
+    CODES = blocks[0] || {}; LINKS = blocks[1] || {};
+  }catch(e){
+    document.getElementById('codeBtn').textContent = 'Table des codes indisponible ('+(e.message||e)+')';
+  }
+  const params = new URLSearchParams(location.search);
+  if(params.get('q')) qEl.value = params.get('q');
+  if(params.get('sn')) snEl.value = params.get('sn');
+  term = qEl.value.trim().toLowerCase();
+  if(DATA.length) render();
+}
+
+/* N° de série AAMMJJ + 6 chiffres -> {label, after} ; null si ce n'est pas une date plausible */
+function readSerial(w){
+  const m = w.match(/^(\d{2})(\d{2})(\d{2})(\d{6})?$/); if(!m) return null;
+  const y=2000+(+m[1]), mm=+m[2], jj=+m[3], d=new Date(y,mm-1,jj);
+  if(d.getMonth()!==mm-1 || d.getDate()!==jj || d>new Date()) return null;
+  return {label:m[3]+'/'+m[2]+'/'+y, after:(m[1]+m[2]+m[3])>='230801'};
+}
+const snEl=document.getElementById('sn');
+function snDigits(){ return snEl.value.replace(/[\s.\-\/]/g,''); }
+function parseQuery(){
+  const q = {types:[], words:[], period:null, serial:null};
+  term.split(/\s+/).filter(Boolean).forEach(w=>{
+    const ref = w.match(/^00[02]\.\d{4}\.(\d{3})$/);
+    if(ref && CODES[ref[1]]){ q.types.push(ref[1]); return; }
+    if(/^\d{3}$/.test(w) && CODES[w]){ q.types.push(w); return; }
+    if(/^\d{7}$/.test(w)){
+      const t = Object.keys(CODES).filter(k=>CODES[k][4].split(' ').includes(w));
+      if(t.length){ q.types.push(...t); return; }
+    }
+    const sn = readSerial(w.replace(/^(\d{6})\/(\d{6})$/,'$1$2'));
+    if(sn){ q.serial = sn; q.period = sn.after?'after':'before'; return; }
+    q.words.push(w);
+  });
+  q.types = [...new Set(q.types)];
+  const v = snDigits();                         /* le champ dédié est prioritaire */
+  if(v){
+    const sn = /^(\d{6}|\d{12})$/.test(v) ? readSerial(v) : null;
+    q.serial = sn; q.period = sn ? (sn.after?'after':'before') : null;
+    q.badSerial = !sn && (v.length>=6 || /\D/.test(v));
+  }
+  return q;
+}
+
+/* Les documents sont nommés par modèle : on retrouve le(s) modèle(s) d'un fichier */
+const LIFT_BASE=['500','501','505','510','511'];
+const LIFT_PLUS=['512','515','520','521','523','525','526','530'];
+const LIFT_XTRA=['535','536','540','542','545'];
+const S_ALL=['756','769','779'];
+const NAMED = {
+  '706':/\bmagic\b(?! ?(i-|s\d|x\d|evolution))/, '717':/\bmagic\b(?! ?(i-|s\d|x\d|evolution))/,
+  '740':/steamup ig5/, '741':/i-g5/, '745':/steamup g4/, '746':/evolution g4/,
+  '750':/\bs5a\b|\bi-s5\b/, '755':/magic s4\b/, '756':/\bs4[ae]\b/, '760':/premium s3\b/,
+  '765':/\bs6a\b|\bi-s6\b/, '766':/\bx1a?\b/, '767':/\bf1a\b/, '768':/\bi-f1\b/,
+  '770':/\bpulse\b/, '771':/\bpulse\b/, '772':/\bpulse\b/,
+  '775':/\bs7a?\b/, '776':/\bs7e\b/, '777':/\bx2a?\b/, '778':/\bf2a?\b/
+};
+function liftTypes(levels){
+  for(const l of levels){
+    if(!/\blift/.test(l)) continue;
+    if(/lift range|gamme lift/.test(l)) return [...LIFT_BASE,...LIFT_PLUS,...LIFT_XTRA];
+    const out=[];
+    if(/\blift\b(?! ?(\+|plus|xtra))/.test(l)) out.push(...LIFT_BASE);
+    if(/\blift ?(\+|plus)/.test(l)) out.push(...LIFT_PLUS);
+    if(/\blift xtra/.test(l)) out.push(...LIFT_XTRA);
+    return out;
+  }
+  return [];
+}
+function sTypes(levels){
+  const all = levels.join(' / ');
+  const inSfolder = /s pure|laurastar s, s plus|\bs range\b|gamme s\b/.test(all) || /laurastar s\b/.test(all);
+  if(!inSfolder) return [];
+  for(const l of levels){
+    if(/s pure, s pure plus|laurastar s, s plus|s range|gamme s\b/.test(l)) return S_ALL;
+    const out=[];
+    if(/\bs pure\b(?! (plus|xtra))|laurastar s\b(?![ _](plus|xtra))/.test(l)) out.push('756');
+    if(/\bs(\/s)? (pure )?plus\b/.test(l)) out.push('769');
+    if(/\bxtra\b/.test(l)) out.push('779');
+    if(out.length) return out;
+  }
+  return S_ALL;
+}
+function smartTypes(levels){
+  const map={u:'800',m:'805',i:'810','1980':'815',d:'820'};
+  for(const l of levels){
+    if(!/\bsmart\b/.test(l)) continue;
+    const out=[];
+    const re=/\bsmart (u|m|i|d|1980)\b((?: ?(?:and|,|&|\/| ) ?(?:smart )?(?:u|m|i|d|1980)\b)*)/g;
+    let m; while((m=re.exec(l))){ (m[1]+' '+m[2]).split(/[^a-z0-9]+/).forEach(x=>{ if(map[x]) out.push(map[x]); }); }
+    if(out.length) return out;
+    return Object.values(map);
+  }
+  return [];
+}
+function typesOf(it){
+  if(it.ty) return it.ty;
+  const norm = s=>s.toLowerCase().replace(/_/g,' ').replace(/\s+/g,' ');
+  const segs = relOf(it.p).split('/').filter(Boolean);
+  const levels = [it.n, ...segs.reverse()].map(norm);   /* du plus précis au plus général */
+  const set = new Set();
+  /* dossier nommé par code(s), ex. « 756 Laurastar S4E », « 723-725-728 » */
+  const folder = levels.slice(1).find(l=>/^[5-8]\d\d(?!\d)/.test(l));
+  if(folder){ (folder.match(/^[5-8]\d\d(?:-[5-8]\d\d)*/)[0]).split('-').forEach(c=>set.add(c)); }
+  else {
+    /* code isolé dans le nom du fichier */
+    (levels[0].match(/(?<![0-9a-z.])[5-8]\d\d(?![0-9a-z])/g)||[]).forEach(c=>{ if(CODES[c]) set.add(c); });
+    const all = levels.join(' / ');
+    liftTypes(levels).forEach(c=>set.add(c));
+    if(!/\blift\b/.test(levels[0])) sTypes(levels).forEach(c=>set.add(c));
+    smartTypes(levels).forEach(c=>set.add(c));
+    for(const [c,rx] of Object.entries(NAMED)){ if(rx.test(levels[0])) set.add(c); }
+    if(/\bgo\b|goplus/.test(all)){ set.add('784'); set.add('785'); }
+    if(/\bizzi\b/.test(all)){
+      if(/cart/.test(levels[0])) set.add('890');
+      else { set.add('585'); if(!/izzi plus/.test(levels[0]+' '+levels[1]) || /izzi (&|and) izzi/.test(all)) set.add('580'); }
+    }
+    if(/\biggi\b/.test(all)) set.add('600');
+    if(/\baura\b/.test(all)) set.add('610');
+    if(/\bcarts?\b/.test(all)) set.add('890');
+    if(/tools for repair/.test(all)) set.add('850');
+  }
+  return (it.ty = [...set]);
+}
+function periodOf(it){
+  const s = (it.p+'/'+it.n).toLowerCase().replace(/_/g,' ');
+  if(/up to (the 31st of )?july 2023|230731|up to july|jusqu.{0,25}(juillet|ao[uû]t) 2023/.test(s)) return 'before';
+  if(/from (the )?(1st of )?august 2023|230801|[aà] partir d.{0,12}ao[uû]t 2023/.test(s)) return 'after';
+  return null;
+}
+function matches(it, hay){
+  if(query.types.length && !typesOf(it).some(t=>query.types.includes(t))) return false;
+  if(query.period){ const p=periodOf(it); if(p && p!==query.period) return false; }
+  return query.words.every(w=>hay.includes(w));
+}
+
+function renderFiches(){
+  const box=document.getElementById('fiches'); let h='';
+  if(query.badSerial) h+='<div class="fiche bad"><b>N° de série non reconnu.</b> Format attendu : 12 chiffres commençant par la date de fabrication (AAMMJJ), par ex. 241015/621402. L’IGGI n’utilise pas ce format. Aucun tri par date n’est appliqué.</div>';
+  if(query.serial) h+='<div class="fiche ok">Fabriqué le <b>'+query.serial.label+'</b> — LIFT et S PURE : seule la documentation <b>'+
+    (query.serial.after?'à partir du 01/08/2023':'jusqu’au 31/07/2023')+'</b> est affichée, avec les documents sans période indiquée.'+
+    (!query.types.length && !query.words.length ? '<br>Ajoutez le <b>code type à 3 chiffres</b> de la plaque pour cibler le modèle.' : '')+'</div>';
+  h+='<div id="periodNote"></div>';
+  query.types.forEach(c=>{
+    const [model,range,src,refs,codics,note]=CODES[c];
+    const SRC={flux:'export atelier',doc:'doc officielle Laurastar',site:'laurastar.com',web:'manuel public, à confirmer','pièces':'déduit des pièces, à confirmer'};
+    h+='<div class="fiche"><h3><span class="code">'+c+'</span>'+esc(model)+'</h3>'+
+      'Gamme : <b>'+esc(range)+'</b>'+(codics?' · CODIC : <b>'+esc(codics.split(' ').join(', '))+'</b>':'')+
+      (refs?'<br>Réf. produit : '+esc(refs.split(' ').join(', ')):'')+
+      (note?'<br>'+esc(note):'')+
+      '<br><span class="mu">Source : '+esc(SRC[src]||src)+'</span>'+
+      (LINKS[c]?' · <a target="_blank" rel="noopener" href="https://www.laurastar.com/'+encPath(LINKS[c])+'.html">Page laurastar.com ↗</a>':'')+
+      '</div>';
+  });
+  box.innerHTML=h;
+}
+function toggleTable(){
+  const t=document.getElementById('codeTable');
+  if(!t.innerHTML){
+    t.innerHTML='<table><thead><tr><th>Code</th><th>Modèle</th><th>Gamme</th><th>CODIC</th></tr></thead><tbody>'+
+      Object.keys(CODES).sort().map(c=>'<tr data-c="'+c+'"><td><b>'+c+'</b></td><td>'+esc(CODES[c][0])+'</td><td>'+esc(CODES[c][1])+
+      '</td><td>'+esc(CODES[c][4].split(' ').join(', '))+'</td></tr>').join('')+'</tbody></table>';
+    t.onclick=e=>{ const tr=e.target.closest('tr[data-c]'); if(!tr) return; t.hidden=true;
+      const keep=snEl.value; clearAll(); snEl.value=keep; qEl.value=tr.dataset.c; term=tr.dataset.c; render(); };
+  }
+  t.hidden=!t.hidden;
+}
+document.getElementById('codeBtn').addEventListener('click',toggleTable);
+
+/* ---------- Période de fabrication ---------- */
+const PERIOD_LABEL={before:'Série ≤ 230731', after:'Série ≥ 230801', all:'Sans période'};
+function periodBadge(it, showAll){ const p=periodOf(it);
+  if(!p && !showAll) return '';
+  return '<span class="per '+(p||'all')+'">'+PERIOD_LABEL[p||'all']+'</span>'; }
+function periodNote(shown){
+  const box=document.getElementById('periodNote'); if(!box) return;
+  const has=p=>shown.some(it=>periodOf(it)===p);
+  if(!query.period){
+    if(!query.badSerial && shown.length && has('before') && has('after')){
+      box.innerHTML='<div class="fiche warn"><b>⚠ Deux versions selon la date de fabrication : les pièces diffèrent.</b> Saisissez le n° de série avant de commander.<button type="button">Saisir le n° de série</button></div>';
+      box.querySelector('button').onclick=()=>{ snEl.focus(); snEl.scrollIntoView({block:'center'}); };
+    }
+  } else if(query.types.length && shown.length && !has('before') && !has('after')){
+    box.innerHTML='<div class="fiche">Aucune version par période pour ces résultats dans l’export SAVVY : le n° de série ne change pas la liste.</div>';
+  }
+}
+
 /* ---------- Rendu ---------- */
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
-function hi(s){ if(!term) return esc(s); const words=term.split(/\s+/).filter(Boolean); let out=esc(s);
+function hi(s){ const words=query.words; let out=esc(s);
   words.forEach(w=>{ const rx=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); out=out.replace(rx,'<mark>$1</mark>'); }); return out; }
 function fileRow(it, showCrumb){ const ec=extClass(it); const row=document.createElement('a');
   row.className='row'; row.href=linkOf(it); row.target='_blank'; row.rel='noopener';
   const tag = it.t?' · '+esc(it.t):'';
+  const badge = periodBadge(it, !!query.period);
   let sub;
   if(showCrumb){ sub='<b>'+esc(famLabel(it))+'</b>'+tag+' · '+hi(breadcrumb(it)); }
   else { sub=(it.fa?'<b>'+esc(it.fa)+'</b>':'') + (it.t?((it.fa?' · ':'')+esc(it.t)):''); }
   row.innerHTML='<div class="ext '+ec.c+'">'+ec.t+'</div>'+
-    '<div class="meta"><div class="nm">'+hi(it.n)+'</div><div class="bc">'+(sub||'&nbsp;')+'</div></div>'+
+    '<div class="meta"><div class="nm">'+hi(it.n)+'</div><div class="bc">'+badge+(sub||'&nbsp;')+'</div></div>'+
     '<div class="side">'+(it.d?'<span class="dt">'+it.d+'</span>':'')+'<span class="go">Ouvrir ↗</span></div>';
+  if(it.pair){
+    const btn=document.createElement('button'); btn.type='button'; btn.className='pair';
+    btn.textContent='⧉ Vue éclatée + liste';
+    btn.title='Ouvre aussi « '+it.pair.n+' », côte à côte';
+    btn.onclick=e=>{ e.preventDefault(); e.stopPropagation(); openPair(it); };
+    row.querySelector('.side').appendChild(btn);
+  }
   return row; }
 
-function render(){ filtersActive() ? renderFlat() : renderBrowse(); }
+function render(){ document.getElementById('popNote').innerHTML=''; query=parseQuery(); renderFiches(); filtersActive() ? renderFlat() : renderBrowse(); }
 
 function renderCrumb(){ const crumb=document.getElementById('crumb'); crumb.innerHTML='';
   const mk=(label,rel)=>{ const a=document.createElement('a'); a.className='cr'; a.textContent=label;
@@ -355,20 +685,38 @@ function renderFlat(){
   const sep=document.createElement('span'); sep.className='crsep'; sep.textContent=' / '; crumb.appendChild(sep);
   const res=document.createElement('span'); res.className='crres'; res.textContent='Résultats de recherche'; crumb.appendChild(res);
   const back=document.createElement('a'); back.className='cr crback'; back.textContent='← revenir aux dossiers'; back.onclick=clearAll; crumb.appendChild(back);
-  const words=term.split(/\s+/).filter(Boolean);
   const list=document.getElementById('list'); list.innerHTML=''; let n=0;
-  DATA.forEach(it=>{ if(it.f) return;
+  const shown=[];
+  const serialOnly = query.period && !query.types.length && !query.words.length && curFam==='all' && curDocType==='all' && curComp==='all';
+  DATA.forEach(it=>{ if(it.f || it.n.startsWith('~$')) return;
     if(curFam!=='all' && it.fa!==curFam) return;
     if(curDocType!=='all' && it.t!==curDocType) return;
     if(curComp!=='all' && it.co!==curComp) return;
     const hay=(it.n+' '+breadcrumb(it)+' '+(it.fa||'')+' '+(it.t||'')).toLowerCase();
-    if(words.length && !words.every(w=>hay.includes(w))) return;
-    n++; list.appendChild(fileRow(it,true)); });
-  if(n===0) list.innerHTML='<div class="empty">Aucun résultat. Essayez un autre filtre ou mot-clé.</div>';
+    if(!matches(it,hay)) return;
+    if(serialOnly && !periodOf(it)) return;
+    shown.push(it); });
+  if(fPair.checked){            /* une ligne par paire, plus les PDF qui réunissent déjà les deux */
+    const listed=new Set(shown);
+    const keep=shown.filter(it=>{ const k=kindOf(it.n);
+      return k==='both' || (it.pair && (k==='view' || !listed.has(it.pair))); });
+    shown.length=0; shown.push(...keep);
+  }
+  if(query.period) shown.sort((a,b)=>(periodOf(a)?0:1)-(periodOf(b)?0:1));   /* la bonne période d'abord */
+  shown.forEach(it=>{ n++; list.appendChild(fileRow(it,true)); });
+  periodNote(shown);
+  if(n===0) list.innerHTML='<div class="empty">'+(fPair.checked?'Aucune vue éclatée avec liste de pièces pour ces critères. Décochez « Liste des pièces + vue éclatée ».':query.types.length?'Aucun document pour ce modèle dans l’export SAVVY avec ces critères.':'Aucun résultat. Essayez un autre filtre ou mot-clé.')+'</div>';
   const tot=DATA.filter(x=>x.f===0).length;
   document.getElementById('count').textContent = n+' fichier'+(n>1?'s':'')+' / '+tot;
 }
+snEl.addEventListener('input',()=>render());
+const plate=document.getElementById('plate'), plateBtn=document.getElementById('plateBtn');
+plateBtn.addEventListener('click',()=>{ plate.hidden=!plate.hidden; plateBtn.setAttribute('aria-expanded',!plate.hidden);
+  if(!plate.hidden) plate.scrollIntoView({behavior:'smooth',block:'nearest'}); });
+document.getElementById('plateTry').addEventListener('click',()=>{ clearAll(); qEl.value='805'; term='805'; snEl.value='241015/621402';
+  plate.hidden=true; plateBtn.setAttribute('aria-expanded',false); render(); });
 loadExcel();
+loadCodes();
 </script>
 </body>
 </html>
